@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import IconLink from "../icon-link";
 
 export const metadata: Metadata = {
@@ -42,6 +43,26 @@ export default function Work() {
         </header>
         <section aria-label="Projects" className="content-section stagger">
           <ul className="project-list">
+            <li className="project-row">
+              <div className="project-info">
+                <h2>
+                  <Link className="project-title-link" href="/metascope">
+                    Metascope
+                  </Link>
+                </h2>
+                <p>A private, local-first inspector for image metadata.</p>
+              </div>
+              <div aria-label="Metascope links" className="project-actions">
+                <IconLink
+                  brand="github"
+                  href="https://github.com/nexi449/Metascope"
+                  label="Metascope source on GitHub"
+                />
+                <Link className="project-detail-link" href="/metascope">
+                  Details <span aria-hidden="true">→</span>
+                </Link>
+              </div>
+            </li>
             {projects.map((project) => (
               <li className="project-row" key={project.name}>
                 <div className="project-info">

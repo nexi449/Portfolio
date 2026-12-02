@@ -10,6 +10,7 @@ const pageNames: Record<string, string> = {
   "/activity": "Activity",
   "/contact": "Contact",
   "/games": "Games",
+  "/metascope": "Metascope",
   "/work": "Modrinth",
   "/curseforge": "CurseForge",
 };
@@ -132,6 +133,14 @@ export default function SiteHeader() {
             onClick={() => setMenuOpen(false)}
           >
             CurseForge
+          </Link>
+          <Link
+            aria-current={pathname === "/metascope" ? "page" : undefined}
+            className="menu-project-link"
+            href="/metascope"
+            onClick={() => setMenuOpen(false)}
+          >
+            Metascope
           </Link>
         </section>
         <nav aria-label="Social links" className="menu-socials">
