@@ -11,7 +11,7 @@ const pageNames: Record<string, string> = {
   "/contact": "Contact",
   "/games": "Games",
   "/metascope": "Metascope",
-  "/work": "Modrinth",
+  "/modrinth": "Modrinth",
   "/curseforge": "CurseForge",
 };
 
@@ -119,9 +119,9 @@ export default function SiteHeader() {
         <section aria-labelledby="menu-projects-title" className="menu-projects">
           <h2 className="menu-section-title" id="menu-projects-title">Projects</h2>
           <Link
-            aria-current={pathname === "/work" ? "page" : undefined}
+            aria-current={pathname === "/modrinth" ? "page" : undefined}
             className="menu-project-link"
-            href="/work"
+            href="/modrinth"
             onClick={() => setMenuOpen(false)}
           >
             Modrinth

@@ -66,14 +66,14 @@ export default function Home() {
 
         <section aria-labelledby="projects-heading" className="content-section stagger">
           <h2 id="projects-heading">
-            <Link href="/work">
+            <Link href="/modrinth">
               Projects <span aria-hidden="true">›</span>
             </Link>
           </h2>
           <Link
             aria-label="Browse my Minecraft mods on Modrinth"
             className="project-index-link"
-            href="/work"
+            href="/modrinth"
           >
             <BrandIcon brand="modrinth" size={24} />
             <span>
