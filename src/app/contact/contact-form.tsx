@@ -91,6 +91,7 @@ export default function ContactForm() {
     const formData = new FormData(formElement);
     const name = String(formData.get("name") ?? "").trim();
     const email = String(formData.get("email") ?? "").trim();
+    const topic = String(formData.get("topic") ?? "").trim();
     const message = String(formData.get("message") ?? "").trim();
     setSubmitting(true);
 
@@ -98,7 +99,7 @@ export default function ContactForm() {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ token, name, email, message }),
+        body: JSON.stringify({ token, name, email, topic, message }),
       });
       const result: unknown = await response.json();
 
@@ -158,6 +159,19 @@ export default function ContactForm() {
             required
             type="email"
           />
+        </label>
+        <label>
+          What is this about?
+          <select defaultValue="" name="topic" required>
+            <option disabled value="">
+              Choose a topic
+            </option>
+            <option value="Project idea">Project idea</option>
+            <option value="Bug report">Bug report</option>
+            <option value="Collaboration">Collaboration</option>
+            <option value="General question">General question</option>
+            <option value="Other">Other</option>
+          </select>
         </label>
         <label>
           Message

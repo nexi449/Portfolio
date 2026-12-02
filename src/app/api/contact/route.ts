@@ -1,6 +1,13 @@
 const siteverifyUrl = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const discordWebhookPathPattern = /^\/api\/webhooks\/\d+\/[^/]+$/;
+const contactTopics = new Set([
+  "Project idea",
+  "Bug report",
+  "Collaboration",
+  "General question",
+  "Other",
+]);
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -64,13 +71,18 @@ export async function POST(request: Request) {
   if (
     typeof body.name !== "string" ||
     typeof body.email !== "string" ||
+    typeof body.topic !== "string" ||
     typeof body.message !== "string"
   ) {
-    return jsonResponse({ error: "Name, email, and message are required." }, 400);
+    return jsonResponse(
+      { error: "Name, email, topic, and message are required." },
+      400,
+    );
   }
 
   const name = body.name.trim();
   const email = body.email.trim();
+  const topic = body.topic.trim();
   const message = body.message.trim();
 
   if (
@@ -78,6 +90,7 @@ export async function POST(request: Request) {
     name.length > 80 ||
     !emailPattern.test(email) ||
     email.length > 254 ||
+    !contactTopics.has(topic) ||
     !message ||
     message.length > 4000
   ) {
@@ -149,6 +162,7 @@ export async function POST(request: Request) {
             fields: [
               { name: "Name", value: name, inline: true },
               { name: "Email", value: email, inline: true },
+              { name: "Topic", value: topic, inline: true },
             ],
             description: message,
             timestamp: new Date().toISOString(),
